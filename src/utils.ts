@@ -215,7 +215,7 @@ export function treeKillSync(pid: number) {
 function pidTree(tree: PidTree) {
   const command = process.platform === 'darwin'
     ? `pgrep -P ${tree.pid}` // Mac
-    : `ps -o pid --no-headers --ppid ${tree.ppid}` // Linux
+    : `ps -o pid --no-headers --ppid ${tree.pid}` // Linux
 
   try {
     const childs = cp
