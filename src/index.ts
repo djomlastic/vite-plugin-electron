@@ -10,6 +10,7 @@ import {
   resolveInput,
   mockIndexHtml,
   withExternalBuiltins,
+  terminateProcess,
   treeKillSync,
 } from './utils'
 
@@ -192,10 +193,27 @@ startup.send = (message: string) => {
 startup.hookedProcessExit = false
 startup.exit = async () => {
   if (process.electronApp) {
-    await new Promise((resolve) => {
-      process.electronApp.removeAllListeners()
-      process.electronApp.once('exit', resolve)
-      treeKillSync(process.electronApp.pid!)
+    process.electronApp.removeAllListeners()
+
+    await new Promise<void>((resolve) => {
+      let done = false
+
+      process.electronApp.once('exit', () => {
+        if (done) return
+
+        done = true
+        resolve()
+      })
+
+      terminateProcess(process.electronApp.pid!)
+
+      setTimeout(() => {
+        if (done) return
+
+        console.warn('Electron did not exit in time, forcing...')
+
+        treeKillSync(process.electronApp.pid!)
+      }, 1000)
     })
   }
 }
