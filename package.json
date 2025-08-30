@@ -34,7 +34,8 @@
     "build": "vite build",
     "types": "tsc",
     "test": "vitest run",
-    "prepublishOnly": "npm run build && npm run test"
+    "prepublishOnly": "npm run build && npm run test",
+    "prepare": "npm run build"
   },
   "peerDependencies": {
     "vite-plugin-electron-renderer": "*"
@@ -55,7 +56,10 @@
     "dist",
     "electron-env.d.ts",
     "plugin.d.ts",
-    "simple.d.ts"
+    "simple.d.ts",
+    "src",
+    "tsconfig.json",
+    "vite.config.ts"
   ],
   "keywords": [
     "vite",
