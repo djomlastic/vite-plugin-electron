@@ -242,3 +242,15 @@ function killTree(tree: PidTree) {
     process.kill(tree.pid) // #214
   } catch { /* empty */ }
 }
+
+export function terminateProcess(pid: number) {
+  if (process.platform === 'win32') {
+    cp.execFile('taskkill', ['/pid', String(pid), '/T'], error => {})
+
+    return
+  }
+
+  try {
+    process.kill(pid, 'SIGTERM')
+  } catch { }
+}
